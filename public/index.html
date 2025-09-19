@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Subjects Table</title>
+  <style>
+    table {
+      border-collapse: collapse;
+      width: 70%;
+      margin-bottom: 40px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    th, td {
+      border: 1px solid #8888;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background-color: #cfcfcf;
+    }
+    
+  </style>
+</head>
+<body><center>
+  <h1>5<sup>th</sup> Subjects</h1>
+  <table id="f-table">
+    <thead>
+      <tr>
+        <th>Sr. No.</th>
+        <th>Subject Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <h1>6<sup>th</sup> Subjects</h1>
+  <table id="s-table">
+    <thead>
+      <tr>
+        <th>Sr. No.</th>
+        <th>Subject Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    const fiveAPI = '/api/fifthSubs';
+    const sixAPI = '/api/sixthSubs';
+
+    Promise.all([
+      fetch(fiveAPI).then(res => res.json()),
+      fetch(sixAPI).then(res => res.json())
+    ])
+    .then(([fifthSubs, sixthSubs]) => {
+      const fiveBody = document.querySelector('#f-table tbody');
+      const sixBody = document.querySelector('#s-table tbody');
+
+      fifthSubs.forEach(f => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${f.fid}</td>
+          <td>${f.sub}</td>
+          <td>${f.desc}</td>
+        `;
+        fiveBody.appendChild(tr);
+      });
+
+      sixthSubs.forEach(s => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${s.sid}</td>
+          <td>${s.subj}</td>
+          <td>${s.desc}</td>
+        `;
+        sixBody.appendChild(tr);
+      });
+    })
+    .catch(error => {
+      console.error('Error fetching data:', error);
+    });
+  </script>
+</center>  
+</body>
+</html>
